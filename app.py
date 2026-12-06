@@ -120,7 +120,7 @@ with tab_map:
         folium.CircleMarker(
             location=[row["lat"], row["lon"]],
             radius=4 + min(row["mentions"], 100) ** 0.5 * 2,
-            color="#8b0000" if row["mentions"] else "#777777",
+                        color="#1f4e9c" if row["type"] == "pass" else "#8b0000",
             fill=True, fill_opacity=0.6,
             tooltip=f"{row['spellings'][0]} → {row['modern_name']} ({row['mentions']})",
             popup=folium.Popup(popup, max_width=280),
